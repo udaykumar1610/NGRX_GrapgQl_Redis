@@ -1,0 +1,110 @@
+<div class="toolbar">
+    <h1>Employees Data</h1>
+    <span class="spacer"></span>
+    <button mat-stroked-button color="warn" (onclick)="deleteAll()">Delete All</button>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="emp-form">
+    <mat-form-field appearance="fill">
+        <mat-label>Employee Name</mat-label>
+        <input matInput type="text" formControlName="empName" required/>
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Number</mat-label>
+        <input matInput type="number" formControlName="number" required/>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Designation</mat-label>
+        <input matInput type="text" formControlName="designation" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Degree</mat-label>
+        <input matInput formControlName="degree" type="text" required />
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Gender</mat-label>
+        <input matInput formControlName="gender" type="text" required />
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput formControlName="dob" type="date" required />
+    </mat-form-field>
+    
+    
+    <mat-form-field appearance="fill">
+        <mat-label>Office Name</mat-label>
+        <input matInput formControlName="office_name" type="text" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" type="text" required />
+    </mat-form-field>
+
+    <div class="actions">
+        <button mat-stroked-button type="button" (onClick)="cancelEdit()" *ngIf="editMode"> cancel</button>
+        <button mat-flat-button color="primary" type="submit" >{{editMode?'Update':'Submit'}}</button>
+    </div>
+
+
+</form>
+
+<mat-progress-bar   *ngIf="(loading$ | async)"mode="indeterminate"></mat-progress-bar>
+
+
+<table mat-table [dataSource]="(employees$ | async) ?? []" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>ID</th>
+    <td mat-cell *matCellDef="let e; let i = index">{{i+1}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="empName">
+    <th mat-header-cell *matHeaderCellDef>Employee Name</th>
+    <td mat-cell *matCellDef="let e">{{e.empName}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="number">
+    <th mat-header-cell *matHeaderCellDef>Number</th>
+    <td mat-cell *matCellDef="let e">{{e.number}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="designation">
+    <th mat-header-cell *matHeaderCellDef>Designation</th>
+    <td mat-cell *matCellDef="let e">{{e.designation}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="degree">
+    <th mat-header-cell *matHeaderCellDef>Degree</th>
+    <td mat-cell *matCellDef="let e">{{e.degree}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="dob">
+    <th mat-header-cell *matHeaderCellDef>DOB</th>
+    <td mat-cell *matCellDef="let e">{{e.dob}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="office_name">
+    <th mat-header-cell *matHeaderCellDef>Office Name</th>
+    <td mat-cell *matCellDef="let e">{{e.office_name}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="address">
+    <th mat-header-cell *matHeaderCellDef>Address</th>
+    <td mat-cell *matCellDef="let e">{{e.address}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let e">
+      <button mat-icon-button color="primary" (click)="edit(e)"><mat-icon>edit</mat-icon></button>
+      <button mat-icon-button color="warn" (click)="delete(e.id)"><mat-icon>delete</mat-icon></button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['id','empName','number','designation','degree','dob','office_name','address','actions']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['id','empName','number','designation','degree','dob','office_name','address','actions']"></tr>
+
+</table>

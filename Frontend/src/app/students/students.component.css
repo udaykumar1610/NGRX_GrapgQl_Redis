@@ -1,0 +1,4 @@
+.toolbar { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.spacer { flex:1; }
+mat-table { width: 100%; overflow: auto; }
+mat-progress-spinner { display:block; margin: 16px auto; }

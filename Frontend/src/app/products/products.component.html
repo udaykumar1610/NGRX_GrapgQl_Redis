@@ -1,0 +1,64 @@
+<h1>products  Details</h1>
+
+<div *ngIf="loading$ | async">Loading</div>
+<div *ngIf="error$ | async as error">Error: {{error}}</div>
+
+
+
+<div class="cart-summary">
+  <div>Items: {{ cartCount$ | async }}</div>
+  <div>Total Price: ₹ {{ cartTotal$ | async |   number:'1.2-2'}}</div>
+  <button mat-raised-button color="warn" (click)="onClearCart()">Clear Cart</button>
+</div>
+
+
+
+<div class="products" *ngIf="(products$ | async) as products">
+    <div class="product-grid">
+        <mat-card *ngFor="let product of products" class="product-card">
+            <mat-card-header>
+                <mat-card-title>{{ product.title }}</mat-card-title>
+                <mat-card-subtitle>₹ {{ product.price }}</mat-card-subtitle>
+            </mat-card-header>
+            <img mat-card-image [src]="product.image" [alt]="product.title" style="height: 40%;" />
+            <mat-card-content>
+                <p>{{ product.description.substring(0,100 )}}...</p>
+         </mat-card-content>
+          <mat-card-actions>
+            <ng-container *ngIf="(product.quantity ??0)===0;else qtycontrol">
+
+                <button mat-raised-button color="primary" (click)="addTocart(product.id)">
+                    <mat-icon>add_shopping_cart</mat-icon>
+                    Add to Cart
+                </button>
+            </ng-container>
+
+            <ng-template #qtycontrol>
+                <div class="qty-control">
+                    <button mat-mini-fab color="warn" (click)="decrementQuantity(product.id)">
+                        <mat-icon>remove</mat-icon>
+                    </button>
+                    <span class="quantity">{{ product.quantity }}</span>
+                    <button mat-mini-fab color="primary" (click)="incrementQuantity(product.id)">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </div>
+
+            </ng-template>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+
+<div *ngIf="(cartItems$ | async) as cartItems" class="cart-items">
+  <div *ngIf="cartItems.length > 0; else noItems">
+    <h3>Cart Items</h3>
+    <div class="cart-row" *ngFor="let item of cartItems">
+      <div class="cart-item">{{ item.title }}</div>
+      <div class="cart-quantity">Qty: {{ item.quantity }}</div>
+      <div class="cart-price">₹ {{ item.price * (item.quantity ?? 0) }}</div>
+    </div>
+  </div>
+  <ng-template #noItems><em>No items yet.</em></ng-template>
+</div>
